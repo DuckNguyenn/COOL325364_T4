@@ -1,0 +1,157 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/10/2025  15:47:53  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE LED_SANG_PHAI_GIUA.obj TO LED_TRAI_PHAI_GIUA
+
+
+INPUT MODULES INCLUDED:
+  LED_SANG_PHAI_GIUA.obj (LED_SANG_PHAI_GIUA)
+
+
+LINK MAP OF MODULE:  LED_TRAI_PHAI_GIUA (LED_SANG_PHAI_GIUA)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     00E0H     ABSOLUTE     
+
+
+
+SYMBOL TABLE OF MODULE:  LED_TRAI_PHAI_GIUA (LED_SANG_PHAI_GIUA)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        LED_SANG_PHAI_GIUA
+  C:00A1H         SYMBOL        CHECK_BTN_CHANGE
+  C:0045H         SYMBOL        CHECK_MODE_2ENDS
+  C:004CH         SYMBOL        CHECK_MODE_OFF
+  C:003EH         SYMBOL        CHECK_MODE_RL
+  C:00BCH         SYMBOL        D1_LOOP
+  C:00C5H         SYMBOL        D20_LOOP
+  C:00BAH         SYMBOL        D2_LOOP
+  C:00B8H         SYMBOL        D3_LOOP
+  C:00C3H         SYMBOL        DELAY_20MS
+  C:00B6H         SYMBOL        DELAY_300MS
+  C:00A0H         SYMBOL        EXIT_MODE_2ENDS
+  C:0068H         SYMBOL        EXIT_MODE_LR
+  C:007CH         SYMBOL        EXIT_MODE_RL
+  C:005AH         SYMBOL        LOOP_M1
+  C:006EH         SYMBOL        LOOP_M2
+  C:0082H         SYMBOL        LOOP_M3_IN
+  C:0092H         SYMBOL        LOOP_M3_OUT
+  C:0030H         SYMBOL        MAIN
+  C:0037H         SYMBOL        MAIN_LOOP
+  C:00B4H         SYMBOL        NO_PRESS
+  D:00A0H         SYMBOL        P2
+  D:00B0H         SYMBOL        P3
+  C:007DH         SYMBOL        RUN_MODE_2ENDS
+  C:0055H         SYMBOL        RUN_MODE_LR
+  C:0069H         SYMBOL        RUN_MODE_RL
+  C:00AFH         SYMBOL        SKIP_RST_MODE
+  C:00DCH         SYMBOL        TABLE_2ENDS
+  C:00CCH         SYMBOL        TABLE_LR
+  C:00D4H         SYMBOL        TABLE_RL
+  C:004FH         SYMBOL        WAIT_FOR_START
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/10/2025  15:47:53  PAGE 2
+
+
+  C:0000H         LINE#         10
+  C:0030H         LINE#         14
+  C:0032H         LINE#         15
+  C:0035H         LINE#         18
+  C:0037H         LINE#         22
+  C:003AH         LINE#         23
+  C:003CH         LINE#         24
+  C:003EH         LINE#         27
+  C:0041H         LINE#         28
+  C:0043H         LINE#         29
+  C:0045H         LINE#         32
+  C:0048H         LINE#         33
+  C:004AH         LINE#         34
+  C:004CH         LINE#         38
+  C:004FH         LINE#         40
+  C:0051H         LINE#         41
+  C:0053H         LINE#         42
+  C:0055H         LINE#         48
+  C:0058H         LINE#         49
+  C:005AH         LINE#         51
+  C:005BH         LINE#         52
+  C:005CH         LINE#         53
+  C:005EH         LINE#         55
+  C:0060H         LINE#         56
+  C:0062H         LINE#         57
+  C:0064H         LINE#         59
+  C:0065H         LINE#         60
+  C:0068H         LINE#         62
+  C:0069H         LINE#         68
+  C:006CH         LINE#         69
+  C:006EH         LINE#         71
+  C:006FH         LINE#         72
+  C:0070H         LINE#         73
+  C:0072H         LINE#         75
+  C:0074H         LINE#         76
+  C:0076H         LINE#         77
+  C:0078H         LINE#         79
+  C:0079H         LINE#         80
+  C:007CH         LINE#         82
+  C:007DH         LINE#         88
+  C:0080H         LINE#         91
+  C:0082H         LINE#         93
+  C:0083H         LINE#         94
+  C:0084H         LINE#         95
+  C:0086H         LINE#         97
+  C:0088H         LINE#         98
+  C:008AH         LINE#         99
+  C:008CH         LINE#         101
+  C:008DH         LINE#         102
+  C:0090H         LINE#         105
+  C:0092H         LINE#         107
+  C:0093H         LINE#         108
+  C:0094H         LINE#         109
+  C:0096H         LINE#         111
+  C:0098H         LINE#         112
+  C:009AH         LINE#         113
+  C:009CH         LINE#         115
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/10/2025  15:47:53  PAGE 3
+
+
+  C:009DH         LINE#         116
+  C:00A0H         LINE#         119
+  C:00A1H         LINE#         126
+  C:00A4H         LINE#         127
+  C:00A6H         LINE#         128
+  C:00A9H         LINE#         131
+  C:00AAH         LINE#         132
+  C:00ADH         LINE#         133
+  C:00AFH         LINE#         136
+  C:00B2H         LINE#         138
+  C:00B3H         LINE#         139
+  C:00B4H         LINE#         142
+  C:00B5H         LINE#         143
+  C:00B6H         LINE#         149
+  C:00B8H         LINE#         151
+  C:00BAH         LINE#         153
+  C:00BCH         LINE#         155
+  C:00BEH         LINE#         156
+  C:00C0H         LINE#         157
+  C:00C2H         LINE#         158
+  C:00C3H         LINE#         161
+  C:00C5H         LINE#         163
+  C:00C7H         LINE#         164
+  C:00C9H         LINE#         165
+  C:00CBH         LINE#         166
+  -------         ENDMOD        LED_SANG_PHAI_GIUA
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 00B3H BYTE ( 8%) *
+******************************************************************************
+
+Program Size: data=8.0 xdata=0 code=224
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

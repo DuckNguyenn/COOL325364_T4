@@ -1,0 +1,243 @@
+A51 MACRO ASSEMBLER  LED_SANG_PHAI_GIUA                                                   12/10/2025 15:47:53 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.02b
+OBJECT MODULE PLACED IN LED_SANG_PHAI_GIUA.OBJ
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE LED_SANG_PHAI_GIUA.a51 SET(SMALL) DEBUG EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ; CHUONG TRINH DIEU KHIEN LED DON - KIT PRECHIN 51
+                       2     ; PHIEN BAN: Active Low (LED P2), Nut nhan P3.2 (K1)
+                       3     ; CHUC NANG:
+                       4     ;   - Mode 0: Sang duoi Trai -> Phai
+                       5     ;   - Mode 1: Sang duoi Phai -> Trai (MOI THEM)
+                       6     ;   - Mode 2: Sang 2 dau (Vao giua -> Ra ngoai)
+                       7     ;   - Mode 3: Tat het (OFF)
+                       8     
+0000                   9     ORG 0000H            ; Dia chi khoi dong
+0000 020030           10         LJMP MAIN
+                      11     
+0030                  12     ORG 0030H            ; Bat dau chuong trinh chinh
+0030                  13     MAIN:
+0030 D2B2             14         SETB P3.2        ; Thiet lap P3.2 la Input (Nut nhan K1)
+0032 75A0FF           15         MOV P2, #0FFH    ; Tat het LED ban dau (Active Low: 1=Tat, 0=Sang)
+                      16         
+                      17         ; Su dung R3 de luu trang thai Mode (0, 1, 2, 3)
+0035 7B00             18         MOV R3, #0       
+                      19     
+                      20     ; --- VONG LAP CHINH ---
+0037                  21     MAIN_LOOP:
+0037 BB0004           22         CJNE R3, #0, CHECK_MODE_RL  ; R3 != 0 thi kiem tra tiep
+003A 1155             23         ACALL RUN_MODE_LR           ; R3 = 0: Chay Trai -> Phai
+003C 80F9             24         SJMP MAIN_LOOP
+                      25     
+003E                  26     CHECK_MODE_RL:
+003E BB0104           27         CJNE R3, #1, CHECK_MODE_2ENDS ; R3 != 1 thi kiem tra tiep
+0041 1169             28         ACALL RUN_MODE_RL           ; R3 = 1: Chay Phai -> Trai
+0043 80F2             29         SJMP MAIN_LOOP
+                      30     
+0045                  31     CHECK_MODE_2ENDS:
+0045 BB0204           32         CJNE R3, #2, CHECK_MODE_OFF ; R3 != 2 thi kiem tra tiep
+0048 117D             33         ACALL RUN_MODE_2ENDS        ; R3 = 2: Chay 2 dau
+004A 80EB             34         SJMP MAIN_LOOP
+                      35     
+004C                  36     CHECK_MODE_OFF:
+                      37         ; --- Mode 3: Tat het LED va cho nut nhan ---
+004C 75A0FF           38         MOV P2, #0FFH               ; Tat LED (Active Low)
+004F                  39     WAIT_FOR_START:
+004F 11A1             40         ACALL CHECK_BTN_CHANGE      ; Cho nut nhan
+0051 50FC             41         JNC WAIT_FOR_START          ; Neu C=0 (chua nhan) thi doi tiep
+0053 80E2             42         SJMP MAIN_LOOP              ; Neu nhan roi thi quay lai
+                      43     
+                      44     ; =====================================================
+                      45     ; MODE 0: SANG DUOI TRAI -> PHAI (1 -> 8)
+                      46     ; =====================================================
+0055                  47     RUN_MODE_LR:
+0055 9000CC           48         MOV DPTR, #TABLE_LR      ; Nap bang ma Trai -> Phai
+0058 7A00             49         MOV R2, #0               
+005A                  50     LOOP_M1:
+005A EA               51         MOV A, R2
+005B 93               52         MOVC A, @A+DPTR
+005C F5A0             53         MOV P2, A                ; Xuat ra P2
+                      54         
+005E 11B6             55         ACALL DELAY_300MS
+0060 11A1             56         ACALL CHECK_BTN_CHANGE   ; Kiem tra nut nhan
+0062 4004             57         JC EXIT_MODE_LR          ; Neu da nhan nut (C=1) thi thoat ngay
+                      58     
+A51 MACRO ASSEMBLER  LED_SANG_PHAI_GIUA                                                   12/10/2025 15:47:53 PAGE     2
+
+0064 0A               59         INC R2
+0065 BA08F2           60         CJNE R2, #8, LOOP_M1     ; Lap 8 lan
+0068                  61     EXIT_MODE_LR:
+0068 22               62         RET
+                      63     
+                      64     ; =====================================================
+                      65     ; MODE 1: SANG DUOI PHAI -> TRAI (8 -> 1) [MOI]
+                      66     ; =====================================================
+0069                  67     RUN_MODE_RL:
+0069 9000D4           68         MOV DPTR, #TABLE_RL      ; Nap bang ma Phai -> Trai
+006C 7A00             69         MOV R2, #0               
+006E                  70     LOOP_M2:
+006E EA               71         MOV A, R2
+006F 93               72         MOVC A, @A+DPTR
+0070 F5A0             73         MOV P2, A                ; Xuat ra P2
+                      74         
+0072 11B6             75         ACALL DELAY_300MS
+0074 11A1             76         ACALL CHECK_BTN_CHANGE   ; Kiem tra nut nhan
+0076 4004             77         JC EXIT_MODE_RL          ; Neu da nhan nut (C=1) thi thoat ngay
+                      78     
+0078 0A               79         INC R2
+0079 BA08F2           80         CJNE R2, #8, LOOP_M2     ; Lap 8 lan
+007C                  81     EXIT_MODE_RL:
+007C 22               82         RET
+                      83     
+                      84     ; =====================================================
+                      85     ; MODE 2: SANG 2 DAU (VAO GIUA ROI RA 2 DAU)
+                      86     ; =====================================================
+007D                  87     RUN_MODE_2ENDS:
+007D 9000DC           88         MOV DPTR, #TABLE_2ENDS   
+                      89         
+                      90         ; --- Giai doan: Vao Giua ---
+0080 7A00             91         MOV R2, #0
+0082                  92     LOOP_M3_IN:
+0082 EA               93         MOV A, R2
+0083 93               94         MOVC A, @A+DPTR
+0084 F5A0             95         MOV P2, A
+                      96         
+0086 11B6             97         ACALL DELAY_300MS
+0088 11A1             98         ACALL CHECK_BTN_CHANGE
+008A 4014             99         JC EXIT_MODE_2ENDS       
+                     100     
+008C 0A              101         INC R2
+008D BA04F2          102         CJNE R2, #4, LOOP_M3_IN
+                     103     
+                     104         ; --- Giai doan: Ra 2 Dau ---
+0090 7A02            105         MOV R2, #2               
+0092                 106     LOOP_M3_OUT:
+0092 EA              107         MOV A, R2
+0093 93              108         MOVC A, @A+DPTR           
+0094 F5A0            109         MOV P2, A
+                     110         
+0096 11B6            111         ACALL DELAY_300MS
+0098 11A1            112         ACALL CHECK_BTN_CHANGE
+009A 4004            113         JC EXIT_MODE_2ENDS       
+                     114         
+009C 1A              115         DEC R2
+009D BAFFF2          116         CJNE R2, #0FFH, LOOP_M3_OUT
+                     117     
+00A0                 118     EXIT_MODE_2ENDS:
+00A0 22              119         RET
+                     120     
+                     121     ; ---------------------------------------------------------
+                     122     ; KIEM TRA NUT NHAN & CHUYEN MODE (0 -> 1 -> 2 -> 3 -> 0)
+                     123     ; Nut nhan su dung P3.2 (Thuong la K1 tren Kit)
+                     124     ; ---------------------------------------------------------
+A51 MACRO ASSEMBLER  LED_SANG_PHAI_GIUA                                                   12/10/2025 15:47:53 PAGE     3
+
+00A1                 125     CHECK_BTN_CHANGE:
+00A1 20B210          126         JB P3.2, NO_PRESS    ; Neu P3.2 = 1 (chua nhan), thoat
+00A4 11C3            127         ACALL DELAY_20MS     ; Chong rung
+00A6 20B20B          128         JB P3.2, NO_PRESS    ; Kiem tra lai
+                     129         
+                     130         ; --- Xu ly khi nhan nut ---
+00A9 0B              131         INC R3               ; Tang Mode len 1
+00AA BB0402          132         CJNE R3, #4, SKIP_RST_MODE 
+00AD 7B00            133         MOV R3, #0           ; Neu Mode = 4 thi reset ve 0
+                     134         
+00AF                 135     SKIP_RST_MODE:
+00AF 30B2FD          136         JNB P3.2, $          ; Cho tha nut nhan (Wait for release)
+                     137         
+00B2 D3              138         SETB C               ; Bat Co Nho C = 1 (Bao hieu co chuyen Mode)
+00B3 22              139         RET
+                     140     
+00B4                 141     NO_PRESS:
+00B4 C3              142         CLR C                ; Xoa Co Nho C = 0 (Khong bam)
+00B5 22              143         RET
+                     144     
+                     145     ; ---------------------------------------------------------
+                     146     ; CAC CHUONG TRINH DELAY
+                     147     ; ---------------------------------------------------------
+00B6                 148     DELAY_300MS:
+00B6 7D03            149         MOV R5, #3
+00B8                 150     D3_LOOP:
+00B8 7EC8            151         MOV R6, #200
+00BA                 152     D2_LOOP:
+00BA 7FFA            153         MOV R7, #250
+00BC                 154     D1_LOOP:
+00BC DFFE            155         DJNZ R7, D1_LOOP
+00BE DEFA            156         DJNZ R6, D2_LOOP
+00C0 DDF6            157         DJNZ R5, D3_LOOP
+00C2 22              158         RET
+                     159     
+00C3                 160     DELAY_20MS:
+00C3 7E28            161         MOV R6, #40
+00C5                 162     D20_LOOP:
+00C5 7FFA            163         MOV R7, #250
+00C7 DFFE            164         DJNZ R7, $
+00C9 DEFA            165         DJNZ R6, D20_LOOP
+00CB 22              166         RET
+                     167     
+                     168     ; ---------------------------------------------------------
+                     169     ; BANG MA LED (ACTIVE LOW: 0=SANG, 1=TAT)
+                     170     ; ---------------------------------------------------------
+                     171     
+                     172     ; Trai -> Phai (D1 sang -> D8 sang)
+00CC                 173     TABLE_LR:
+00CC FEFDFBF7        174         DB 0FEH, 0FDH, 0FBH, 0F7H, 0EFH, 0DFH, 0BFH, 07FH
+00D0 EFDFBF7F                
+                     175     
+                     176     ; Phai -> Trai (D8 sang -> D1 sang)
+00D4                 177     TABLE_RL:
+00D4 7FBFDFEF        178         DB 07FH, 0BFH, 0DFH, 0EFH, 0F7H, 0FBH, 0FDH, 0FEH
+00D8 F7FBFDFE                
+                     179     
+                     180     ; 2 Dau vao Giua (D1+D8 -> D2+D7 -> D3+D6 -> D4+D5)
+00DC                 181     TABLE_2ENDS:
+00DC 7EBDDBE7        182         DB 07EH, 0BDH, 0DBH, 0E7H
+                     183     
+                     184     END
+A51 MACRO ASSEMBLER  LED_SANG_PHAI_GIUA                                                   12/10/2025 15:47:53 PAGE     4
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+CHECK_BTN_CHANGE .  C ADDR   00A1H   A   
+CHECK_MODE_2ENDS .  C ADDR   0045H   A   
+CHECK_MODE_OFF . .  C ADDR   004CH   A   
+CHECK_MODE_RL. . .  C ADDR   003EH   A   
+D1_LOOP. . . . . .  C ADDR   00BCH   A   
+D20_LOOP . . . . .  C ADDR   00C5H   A   
+D2_LOOP. . . . . .  C ADDR   00BAH   A   
+D3_LOOP. . . . . .  C ADDR   00B8H   A   
+DELAY_20MS . . . .  C ADDR   00C3H   A   
+DELAY_300MS. . . .  C ADDR   00B6H   A   
+EXIT_MODE_2ENDS. .  C ADDR   00A0H   A   
+EXIT_MODE_LR . . .  C ADDR   0068H   A   
+EXIT_MODE_RL . . .  C ADDR   007CH   A   
+LOOP_M1. . . . . .  C ADDR   005AH   A   
+LOOP_M2. . . . . .  C ADDR   006EH   A   
+LOOP_M3_IN . . . .  C ADDR   0082H   A   
+LOOP_M3_OUT. . . .  C ADDR   0092H   A   
+MAIN . . . . . . .  C ADDR   0030H   A   
+MAIN_LOOP. . . . .  C ADDR   0037H   A   
+NO_PRESS . . . . .  C ADDR   00B4H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+P3 . . . . . . . .  D ADDR   00B0H   A   
+RUN_MODE_2ENDS . .  C ADDR   007DH   A   
+RUN_MODE_LR. . . .  C ADDR   0055H   A   
+RUN_MODE_RL. . . .  C ADDR   0069H   A   
+SKIP_RST_MODE. . .  C ADDR   00AFH   A   
+TABLE_2ENDS. . . .  C ADDR   00DCH   A   
+TABLE_LR . . . . .  C ADDR   00CCH   A   
+TABLE_RL . . . . .  C ADDR   00D4H   A   
+WAIT_FOR_START . .  C ADDR   004FH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)
