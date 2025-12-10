@@ -1,0 +1,137 @@
+C51 COMPILER V9.52.0.0   LED                                                               12/10/2025 09:57:11 PAGE 1   
+
+
+C51 COMPILER V9.52.0.0, COMPILATION OF MODULE LED
+OBJECT MODULE PLACED IN led.OBJ
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE led.c BROWSE DEBUG OBJECTEXTEND CODE TABS(2)
+
+line level    source
+
+   1          /**************************************************************************************
+   2          *                 LED闪烁的简单试验                         *
+   3          *                     *                                           *
+   4          ***************************************************************************************/
+   5          
+   6          #include <reg51.h>     //此文件中定义了51的一些特殊功能寄存器
+   7          
+   8          void Delay10ms(unsigned int);   //误差 0us
+   9          /*******************************************************************************
+  10          * 函 数 名       : main
+  11          * 函数功能     : 主函数
+  12          * 输    入       : 无
+  13          * 输    出       : 无
+  14          *******************************************************************************/
+  15          
+  16          void main()
+  17          { 
+  18   1        while(1)
+  19   1        {
+  20   2          P2  = 0x00;    //置P0口为低电平
+  21   2          Delay10ms(50); //调用延时程序
+  22   2          P2  = 0xff;    //置P0口为高电平
+  23   2          Delay10ms(50); // 调用延时程序
+  24   2        }
+  25   1      
+  26   1      }
+  27          /*******************************************************************************
+  28          * 函 数 名         : Delay10ms
+  29          * 函数功能       : 延时函数，延时10ms
+  30          * 输    入         : 无
+  31          * 输    出         : 无
+  32          *******************************************************************************/
+  33          void Delay10ms(unsigned int c)   //误差 0us
+  34          {
+  35   1          unsigned char a,b;
+  36   1          for(;c>0;c--)
+  37   1              for(b=38;b>0;b--)
+  38   1                  for(a=130;a>0;a--);
+  39   1      }
+  40          
+  41          
+  42          
+  43          
+  44          
+  45          
+  46          
+  47          
+  48          
+  49          
+C51 COMPILER V9.52.0.0   LED                                                               12/10/2025 09:57:11 PAGE 2   
+
+ASSEMBLY LISTING OF GENERATED OBJECT CODE
+
+
+             ; FUNCTION main (BEGIN)
+                                           ; SOURCE LINE # 16
+                                           ; SOURCE LINE # 17
+0000         ?C0001:
+                                           ; SOURCE LINE # 18
+                                           ; SOURCE LINE # 19
+                                           ; SOURCE LINE # 20
+0000 E4                CLR     A
+0001 F5A0              MOV     P2,A
+                                           ; SOURCE LINE # 21
+0003 7F32              MOV     R7,#032H
+0005 FE                MOV     R6,A
+0006 120000      R     LCALL   _Delay10ms
+                                           ; SOURCE LINE # 22
+0009 75A0FF            MOV     P2,#0FFH
+                                           ; SOURCE LINE # 23
+000C 7F32              MOV     R7,#032H
+000E 7E00              MOV     R6,#00H
+0010 120000      R     LCALL   _Delay10ms
+                                           ; SOURCE LINE # 24
+0013 80EB              SJMP    ?C0001
+             ; FUNCTION main (END)
+
+             ; FUNCTION _Delay10ms (BEGIN)
+                                           ; SOURCE LINE # 33
+;---- Variable 'c' assigned to Register 'R6/R7' ----
+                                           ; SOURCE LINE # 34
+                                           ; SOURCE LINE # 36
+0000         ?C0004:
+0000 D3                SETB    C
+0001 EF                MOV     A,R7
+0002 9400              SUBB    A,#00H
+0004 EE                MOV     A,R6
+0005 9400              SUBB    A,#00H
+0007 400F              JC      ?C0013
+                                           ; SOURCE LINE # 37
+;---- Variable 'b' assigned to Register 'R5' ----
+0009 7D26              MOV     R5,#026H
+000B         ?C0007:
+                                           ; SOURCE LINE # 38
+;---- Variable 'a' assigned to Register 'R4' ----
+000B 7C82              MOV     R4,#082H
+000D         ?C0010:
+000D DCFE              DJNZ    R4,?C0010
+000F         ?C0009:
+000F DDFA              DJNZ    R5,?C0007
+0011         ?C0006:
+0011 EF                MOV     A,R7
+0012 1F                DEC     R7
+0013 70EB              JNZ     ?C0004
+0015 1E                DEC     R6
+0016         ?C0014:
+0016 80E8              SJMP    ?C0004
+                                           ; SOURCE LINE # 39
+0018         ?C0013:
+0018 22                RET     
+             ; FUNCTION _Delay10ms (END)
+
+
+C51 COMPILER V9.52.0.0   LED                                                               12/10/2025 09:57:11 PAGE 3   
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     46    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

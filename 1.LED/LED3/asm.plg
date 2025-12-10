@@ -1,0 +1,25 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Project:</h2>
+C:\Users\P1 Gen 5\Downloads\Code mau kit 8051 pro\Code kit 8051 pro\1.LED\LED3\asm.uvproj
+Project File Date:  12/10/2025
+
+<h2>Output:</h2>
+Build target 'Target 1'
+assembling asm.a51...
+linking...
+Program Size: data=8.0 xdata=0 code=75
+"asm" - 0 Error(s), 0 Warning(s).
+Build target 'Target 1'
+linking...
+Program Size: data=8.0 xdata=0 code=75
+creating hex file from "asm"...
+"asm" - 0 Error(s), 0 Warning(s).
+Build target 'Target 1'
+assembling asm.a51...
+linking...
+Program Size: data=8.0 xdata=0 code=75
+creating hex file from "asm"...
+"asm" - 0 Error(s), 0 Warning(s).

@@ -1,0 +1,89 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Project:</h2>
+C:\Users\P1 Gen 5\Downloads\Code mau kit 8051 pro\Code kit 8051 pro\1.LED\LED3\pro.uvproj
+Project File Date:  12/10/2025
+
+<h2>Output:</h2>
+Build target 'Target 1'
+compiling led.c...
+assembling led3.a51...
+led3.a51(1): error A9: SYNTAX ERROR
+led3.a51(8): error A10: ATTEMPT TO DEFINE AN ALREADY DEFINED SYMBOL
+led3.a51(35): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(36): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(61): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(62): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+Target not created
+Build target 'Target 1'
+assembling led3.a51...
+led3.a51(7): error A10: ATTEMPT TO DEFINE AN ALREADY DEFINED SYMBOL
+led3.a51(29): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(30): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(55): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(56): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+Target not created
+Build target 'Target 1'
+assembling led3.a51...
+led3.a51(4): error A10: ATTEMPT TO DEFINE AN ALREADY DEFINED SYMBOL
+led3.a51(26): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(27): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(52): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(53): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+Target not created
+Build target 'Target 1'
+compiling led.c...
+led.c(1): error C141: syntax error near ';'
+led.c(2): error C141: syntax error near ';'
+led.c(2): error C129: missing ';' before 'Blinking'
+assembling led3.a51...
+led3.a51(0): warning A41: MISSING 'END' STATEMENT
+Target not created
+Build target 'Target 1'
+compiling led.c...
+led.c(1): error C141: syntax error near ';'
+led.c(2): error C141: syntax error near ';'
+led.c(2): error C129: missing ';' before 'Blinking'
+Target not created
+Build target 'Target 1'
+compiling led.c...
+led.c(3): error C129: missing ';' before '0000'
+Target not created
+Build target 'Target 1'
+compiling led.c...
+led.c(3): error C129: missing ';' before '0000'
+Target not created
+Build target 'Target 1'
+compiling led.c...
+linking...
+Program Size: data=9.0 xdata=0 code=61
+creating hex file from "pro"...
+"pro" - 0 Error(s), 0 Warning(s).
+Build target 'Target 1'
+assembling led3.a51...
+led3.a51(3): error A10: ATTEMPT TO DEFINE AN ALREADY DEFINED SYMBOL
+led3.a51(23): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(24): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(50): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(51): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+Target not created
+Build target 'Target 1'
+assembling led3.a51...
+led3.a51(3): error A10: ATTEMPT TO DEFINE AN ALREADY DEFINED SYMBOL
+led3.a51(23): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(24): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(50): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(51): error A22: EXPRESSION TYPE DOES NOT MATCH INSTRUCTION
+led3.a51(58): warning A73: TEXT FOUND BEYOND END STATEMENT - IGNORED
+Target not created
+Build target 'Target 1'
+assembling led3.a51...
+linking...
+*** WARNING L5: CODE SPACE MEMORY OVERLAP
+    FROM:    0000H
+    TO:      0002H
+Program Size: data=9.0 xdata=0 code=136
+creating hex file from "pro"...
+"pro" - 0 Error(s), 1 Warning(s).

@@ -1,0 +1,84 @@
+A51 MACRO ASSEMBLER  LED3                                                                 12/10/2025 10:31:22 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.02b
+OBJECT MODULE PLACED IN led3.OBJ
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE led3.a51 SET(SMALL) DEBUG EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ;----------------------------------------------------
+                       2     ; Ð?nh nghia b?t d?u chuong trình
+                       3     ;----------------------------------------------------
+0000                   4     ORG 0000H           ; Ð?a ch? kh?i d?ng
+0000 020030            5         LJMP MAIN       ; Nh?y d?n nhãn MAIN
+                       6     
+                       7     ;----------------------------------------------------
+                       8     ; Chuong trình chính (Tuong duong void main())
+                       9     ;----------------------------------------------------
+0030                  10     ORG 0030H           ; B?t d?u vùng nh? chuong trình
+0030                  11     MAIN:
+                      12         ; --- P2 = 0x00 (LED Sáng - tùy ph?n c?ng) ---
+0030 75A000           13         MOV P2, #00H    ; Ðua giá tr? 00H vào c?ng P2
+                      14         
+                      15         ; --- Delay10ms(50) ---
+0033 7F32             16         MOV R7, #50     ; N?p tham s? c = 50 vào thanh ghi R7
+0035 1140             17         ACALL DELAY     ; G?i chuong trình con t?o tr?
+                      18     
+                      19         ; --- P2 = 0xFF (LED T?t) ---
+0037 75A0FF           20         MOV P2, #0FFH   ; Ðua giá tr? FFH vào c?ng P2
+                      21         
+                      22         ; --- Delay10ms(50) ---
+003A 7F32             23         MOV R7, #50     ; N?p l?i tham s? c = 50 vào R7
+003C 1140             24         ACALL DELAY     ; G?i chuong trình con t?o tr?
+                      25     
+003E 80F0             26         SJMP MAIN       ; Nh?y v? MAIN (L?p l?i vòng l?p while(1))
+                      27     
+                      28     ;----------------------------------------------------
+                      29     ; Chuong trình con: Delay10ms
+                      30     ; Input: R7 (Tuong duong bi?n 'c' trong C)
+                      31     ; S? d?ng: R6 (bi?n b), R5 (bi?n a)
+                      32     ;----------------------------------------------------
+0040                  33     DELAY:
+                      34         ; Ðây là vòng l?p tuong ?ng v?i for(;c>0;c--)
+                      35         ; R7 dã du?c n?p giá tr? t? MAIN tru?c khi g?i hàm
+                      36     
+0040                  37     LOOP_C:
+                      38         ; Tuong ?ng: for(b=38;b>0;b--)
+0040 7E26             39         MOV R6, #38     ; N?p giá tr? 38 vào R6
+                      40     
+0042                  41     LOOP_B:
+                      42         ; Tuong ?ng: for(a=130;a>0;a--)
+0042 7D82             43         MOV R5, #130    ; N?p giá tr? 130 vào R5
+                      44     
+0044                  45     LOOP_A:
+0044 DDFE             46         DJNZ R5, LOOP_A ; Gi?m R5, n?u chua b?ng 0 thì nh?y v? LOOP_A
+                      47         
+                      48         ; K?t thúc vòng l?p A, ti?p t?c vòng l?p B
+0046 DEFA             49         DJNZ R6, LOOP_B ; Gi?m R6, n?u chua b?ng 0 thì nh?y v? LOOP_B
+                      50     
+                      51         ; K?t thúc vòng l?p B, ti?p t?c vòng l?p C
+0048 DFF6             52         DJNZ R7, LOOP_C ; Gi?m R7, n?u chua b?ng 0 thì nh?y v? LOOP_C
+                      53     
+004A 22               54         RET             ; Quay v? chuong trình chính
+                      55     END
+A51 MACRO ASSEMBLER  LED3                                                                 12/10/2025 10:31:22 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY. . . . . . .  C ADDR   0040H   A   
+LOOP_A . . . . . .  C ADDR   0044H   A   
+LOOP_B . . . . . .  C ADDR   0042H   A   
+LOOP_C . . . . . .  C ADDR   0040H   A   
+MAIN . . . . . . .  C ADDR   0030H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

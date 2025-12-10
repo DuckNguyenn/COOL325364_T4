@@ -1,0 +1,3 @@
+"asm.obj" 
+TO "asm" 
+RAMSIZE(256) 

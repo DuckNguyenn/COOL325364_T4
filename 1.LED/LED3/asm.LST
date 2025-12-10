@@ -1,0 +1,56 @@
+A51 MACRO ASSEMBLER  ASM                                                                  12/10/2025 10:36:04 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.02b
+OBJECT MODULE PLACED IN asm.OBJ
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE asm.a51 SET(SMALL) DEBUG EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0000H
+0000 020030            2         LJMP MAIN
+                       3     
+0030                   4     ORG 0030H
+0030                   5     MAIN:
+0030 75A000            6         MOV P2, #00H    ; P2 muc thap (LED Sang)
+0033 7F32              7         MOV R7, #50     ; Nap gia tri 50 cho Delay
+0035 1140              8         ACALL DELAY     ; Goi ham Delay
+                       9     
+0037 75A0FF           10         MOV P2, #0FFH   ; P2 muc cao (LED Tat)
+003A 7F32             11         MOV R7, #50     ; Nap gia tri 50 cho Delay
+003C 1140             12         ACALL DELAY     ; Goi ham Delay
+                      13     
+003E 80F0             14         SJMP MAIN       ; Lap lai
+                      15     
+                      16     ; Chuong trinh con Delay
+0040                  17     DELAY:
+0040                  18     LOOP_C:             ; Vong lap ngoai (bien c)
+0040 7E26             19         MOV R6, #38     ; b = 38
+0042                  20     LOOP_B:             ; Vong lap giua (bien b)
+0042 7D82             21         MOV R5, #130    ; a = 130
+0044                  22     LOOP_A:             ; Vong lap trong (bien a)
+0044 DDFE             23         DJNZ R5, LOOP_A
+0046 DEFA             24         DJNZ R6, LOOP_B
+0048 DFF6             25         DJNZ R7, LOOP_C
+004A 22               26         RET
+                      27     END
+A51 MACRO ASSEMBLER  ASM                                                                  12/10/2025 10:36:04 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DELAY. . . . . . .  C ADDR   0040H   A   
+LOOP_A . . . . . .  C ADDR   0044H   A   
+LOOP_B . . . . . .  C ADDR   0042H   A   
+LOOP_C . . . . . .  C ADDR   0040H   A   
+MAIN . . . . . . .  C ADDR   0030H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)
